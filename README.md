@@ -20,10 +20,11 @@ https://github.com/yang930208/kocpc-video-dashboard-pwa
 - 來源頻道：電腦王阿達 `@kocpc`
 - 內容：全部時間 AI 主題長影片前 25 名的觀看、讚數、留言與片長分析
 - 資料快照：2026-12-17 10:35（Asia/Taipei）擷取，25 筆；其中 6 支讚數因 YouTube 機器人檢查未取得，留空顯示、不計入總讚數與互動率
-- 這是靜態快照，不會自動同步每日 CSV 更新；更新資料時先把新 CSV 放到 `data/kocpc_ai_videos.csv`，執行
-  `python3 tools/update_data.py --date YYYY-MM-DD` 重新內嵌資料，
-  並提高 `sw.js` 的 `CACHE_NAME` 版本，再 commit / push，
-  GitHub Pages（Deploy from a branch：`main` / root）會自動重新部署到同一個固定連結。
+- 每日約 13:01（Asia/Taipei）CSV 排程更新後，會自動把新快照同步到這裡：
+  更新 `data/kocpc_ai_videos.csv`、執行 `python3 tools/update_data.py --date YYYY-MM-DD`
+  重新內嵌資料，再 push `index.html` 與 CSV 到 `main`，
+  GitHub Pages（Deploy from a branch：`main` / root）隨即重新部署到同一個固定連結。
+  手動更新時照同樣步驟即可；資料-only 更新不需提高 `sw.js` 的 `CACHE_NAME`（頁面導覽為 network-first）。
 
 ## 安裝成 App
 
