@@ -18,8 +18,8 @@ https://github.com/yang930208/kocpc-video-dashboard-pwa
 ## 資料範圍
 
 - 來源頻道：電腦王阿達 `@kocpc`
-- 內容：全部時間 AI 主題長影片前 25 名的觀看、讚數、留言與片長分析
-- 資料快照：2026-12-17 10:35（Asia/Taipei）擷取，25 筆；其中 6 支讚數因 YouTube 機器人檢查未取得，留空顯示、不計入總讚數與互動率
+- 內容：全部時間 AI 主題長影片前 50 名的觀看、讚數、留言與片長分析
+- 資料快照：每日約 13:01（Asia/Taipei）更新，50 筆；讚數因 YouTube 機器人檢查未取得的影片留空顯示、不計入總讚數與互動率，留空筆數以當日回報為準
 - 每日約 13:01（Asia/Taipei）CSV 排程更新後，會自動把新快照同步到這裡：
   更新 `data/kocpc_ai_videos.csv`、執行 `python3 tools/update_data.py --date YYYY-MM-DD`
   重新內嵌資料，再 push `index.html` 與 CSV 到 `main`，
@@ -39,7 +39,7 @@ https://github.com/yang930208/kocpc-video-dashboard-pwa
 
 ```text
 index.html              儀表板本體（資料內嵌，含 PWA 安裝按鈕與 service worker 註冊）
-data/kocpc_ai_videos.csv 資料快照來源 CSV（25 筆，依觀看數降冪）
+data/kocpc_ai_videos.csv 資料快照來源 CSV（50 筆，依觀看數降冪）
 manifest.webmanifest    PWA manifest（名稱、圖示、顯示模式）
 sw.js                   Service worker（離線快取；改版時提高 CACHE_NAME）
 icons/icon.svg          圖示來源
