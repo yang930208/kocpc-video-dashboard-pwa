@@ -23,7 +23,7 @@ https://github.com/yang930208/kocpc-video-dashboard-pwa
 - 這是靜態快照，不會自動同步每日 CSV 更新；更新資料時先把新 CSV 放到 `data/kocpc_ai_videos.csv`，執行
   `python3 tools/update_data.py --date YYYY-MM-DD` 重新內嵌資料，
   並提高 `sw.js` 的 `CACHE_NAME` 版本，再 commit / push，
-  GitHub Pages 會自動重新部署到同一個固定連結。
+  GitHub Pages（Deploy from a branch：`main` / root）會自動重新部署到同一個固定連結。
 
 ## 安裝成 App
 
@@ -44,12 +44,14 @@ sw.js                   Service worker（離線快取；改版時提高 CACHE_NA
 icons/icon.svg          圖示來源
 tools/generate_icons.py 以 Python 標準函式庫產生 PNG 圖示（192 / 512 / maskable）
 tools/update_data.py    把 data/ 的 CSV 重新內嵌進 index.html（留空不猜）
-.github/workflows/pages.yml  push 到 main 時自動部署 GitHub Pages
+.nojekyll              讓 GitHub Pages 直接發布靜態檔案（不跑 Jekyll）
 ```
 
-PNG 圖示是建置產物，不進版控：部署 workflow 會先執行
-`python3 tools/generate_icons.py` 產生圖示，再發布到 GitHub Pages。
-本機預覽前也請先執行同一支腳本。
+部署方式：GitHub Pages 的「Deploy from a branch」，來源為 `main` 分支 root。
+（原規劃的 Actions workflow 因 Muse GitHub App 無 Workflows 權限無法 push，改用 branch 部署；
+push 到 `main` 後 Pages 會自動更新，效果相同。）
+PWA 圖示使用 `icons/icon.svg`（manifest `sizes: any`），iOS 主畫面圖示以 data URI 內嵌於 `index.html`。
+PNG 圖示是本機建置產物，不進版控；本機預覽前可執行 `python3 tools/generate_icons.py` 產生。
 
 ## 本機預覽
 
