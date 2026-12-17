@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="電腦王阿達影片數據分析儀表板">
+  <rect width="512" height="512" rx="96" fill="#0e141b"/>
+  <rect x="96" y="288" width="64" height="128" rx="14" fill="#1769c2"/>
+  <rect x="192" y="216" width="64" height="200" rx="14" fill="#0b8577"/>
+  <rect x="288" y="144" width="64" height="272" rx="14" fill="#d92323"/>
+  <path d="M96 256 L224 176 L320 112 L416 64" fill="none" stroke="#f2f5f8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M352 56 H424 V128" fill="none" stroke="#f2f5f8" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
